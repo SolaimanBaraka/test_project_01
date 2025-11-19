@@ -1,0 +1,11 @@
+FROM mariadb:latest
+
+ENV MARIADB_ROOT_PASSWORD=RootPassw0rd!
+
+ENV MARIADB_DATABASE=db_test
+ENV MARIADB_USER=test_user
+ENV MARIADB_PASSWORD=test123
+
+COPY /TESTP.1/db/*.sql /docker-entrypoint-initdb.d/
+
+EXPOSE 3306
